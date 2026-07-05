@@ -27,6 +27,8 @@ templates) so the whole environment can be rebuilt from this spec by any Claude 
 - **Agent teams only when parallel reasoning is worth the token cost.**
 - **Workflows for repeated or large fan-out tasks.**
 - **Memory stays thin.** Durable instructions are short; procedures live in skills.
+- **Long work survives restarts.** Handoff and goal state persist in `docs/handoffs/`;
+  sessions resume from the latest handoff instead of rediscovering.
 - **Secrets are never inspected.** No .env, keys, credentials, or tokens — ever.
 
 ## Fable compatibility policy

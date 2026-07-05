@@ -12,4 +12,8 @@ arguments). Use `.claude/templates/ship-summary.md`.
 Include: changed files, checks run with results, known risks, rollback steps, a commit
 message draft, a PR description draft, and next steps.
 
+If `docs/handoffs/goal.md` exists and this ship completes it, mark it **DONE** (prepend a
+`DONE <date>:` line) so a stale goal cannot hijack the next session; mention this in the
+summary.
+
 Do not commit or push unless explicitly requested by the user.

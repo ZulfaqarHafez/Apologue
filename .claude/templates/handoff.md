@@ -1,6 +1,8 @@
 # Handoff
 
 - **Objective:**
+- **Active goal (/goal condition, if any):**
+- **Loop cadence (if a /loop is running):**
 - **Current state:**
 - **Constraints:**
 - **Files touched:**

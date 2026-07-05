@@ -32,14 +32,16 @@ so a restart is required before the `/apologue-*` and `/fable-*` commands appear
 |---|---|
 | `/apologue-boot` | Inspect the Apologue environment and suggest the best first goal |
 | `/apologue-goal` | Turn an objective into a paste-ready `/goal` condition |
+| `/apologue-loop` | Turn an objective into a paste-ready `/loop` command + cadence |
 | `/apologue-orchestrate` | Run the full Apologue loop for a complex task |
+| `/apologue-team` | Agent-team design debate: advocates + skeptic → recommendation |
 | `/apologue-research` | Isolated read-only codebase research |
 | `/apologue-plan` | Implementation plan and acceptance criteria before edits |
 | `/apologue-implement` | Implement an approved plan with minimal reversible edits |
 | `/apologue-review` | Read-only review of the current diff or a target |
 | `/apologue-verify` | Run the smallest safe checks and report evidence |
 | `/apologue-ship` | Ship-ready summary, commit draft, PR description, rollback |
-| `/apologue-memory` | Extract durable lessons into CLAUDE.md/rules/skills |
+| `/apologue-memory` | Extract durable lessons into `docs/memory/`, rules, or skills |
 | `/apologue-promptpack` | Generate reusable prompt templates |
 | `/apologue-handoff` | Compact handoff summary before `/compact` or agent transfer |
 
@@ -47,10 +49,18 @@ so a restart is required before the `/apologue-*` and `/fable-*` commands appear
 
 For Fable muscle memory. Each alias redirects to its `/apologue-*` equivalent:
 
-`/fable-boot` `/fable-goal` `/fable-orchestrate` `/fable-research` `/fable-plan`
+`/fable-boot` `/fable-goal` `/fable-loop` `/fable-orchestrate` `/fable-research` `/fable-plan`
 `/fable-implement` `/fable-review` `/fable-verify` `/fable-ship`
 
 See [docs/fable-compatibility.md](docs/fable-compatibility.md) for the full mapping.
+
+## The Fable way
+
+The behavioral doctrine Apologue runs — turn structure, communication contract, autonomy
+rules, the delegation ladder, and the named quality patterns — is written down in
+[docs/fable-playbook.md](docs/fable-playbook.md). Read it to understand *how* the commands
+below are meant to be used, not just what they do. For running on Sonnet/Opus/Haiku, see
+[docs/model-guidance.md](docs/model-guidance.md).
 
 ## When to use what
 
@@ -58,22 +68,37 @@ See [docs/fable-compatibility.md](docs/fable-compatibility.md) for the full mapp
   up front so Claude keeps driving until it is met or a stop bound is hit. Use `/apologue-goal`
   to draft the condition.
 - **`/loop`** — to re-run a prompt or `/apologue-*` command on an interval (or self-paced);
-  the heartbeat that keeps long work moving toward a `/goal`. See
+  the heartbeat that keeps long work moving toward a `/goal`. Use `/apologue-loop` to draft
+  the command and cadence. See
   [Using Apologue with other models](#using-apologue-with-other-models-linking-this-repo).
 - **`/compact`** — when context grows heavy mid-task. Run `/apologue-handoff` first so the
-  compaction preserves a durable handoff summary.
+  compaction preserves a durable handoff summary (written to `docs/handoffs/latest.md`).
 - **`/usage`** — to check remaining budget before starting an orchestration-heavy task.
-- **`/workflows`** — to watch running workflows such as `apologue-swarm` and `fix-until-green`.
+- **`/workflows`** — to watch running workflows: `apologue-swarm`, `apologue-deepreview`,
+  `apologue-panel`, `fix-until-green`.
 - **`/deep-research`** (if available) — for multi-source external research questions; keep
   codebase questions on `/apologue-research`.
 - **Agent teams** — only when peers must communicate or challenge each other (design debates,
-  adversarial review). Otherwise subagents are cheaper.
+  adversarial review), via `/apologue-team`. Otherwise subagents are cheaper.
 - **Worktrees** — when parallel agents edit files that may conflict; each gets an isolated copy.
 - **Plan mode** — for research/planning phases where no edits should happen.
 - **Code review** — `/apologue-review` after every non-trivial diff; use built-in review
   commands for PRs.
 - **Security review** — the `apologue-security` agent (or a security review command) before
   shipping anything auth-, shell-, or data-exposure-adjacent.
+
+## Resume protocol
+
+Long `/goal` + `/loop` work survives restarts and `/compact` because handoff state persists
+in [docs/handoffs/](docs/handoffs/) (committed — git history is the archive):
+
+1. Before `/compact` or ending a session, run `/apologue-handoff` → it writes the current
+   handoff to `docs/handoffs/latest.md` and the active goal to `docs/handoffs/goal.md`.
+2. New session: `/apologue-boot` detects that state and offers to resume;
+   `/apologue-orchestrate` reads `latest.md` and continues from its **Next action** when the
+   objective matches (a mismatched handoff is named and ignored).
+3. Each `/loop` firing re-reads both files, continues from the last Next action, and stops
+   looping when the goal condition is met.
 
 ## Using Apologue with other models (linking this repo)
 

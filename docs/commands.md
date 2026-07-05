@@ -17,8 +17,21 @@ Example: `/apologue-goal create a TypeScript CLI for parsing JSON logs`
 
 ### `/apologue-orchestrate <task>`
 Run the full Apologue loop: research, plan, delegate, implement, verify, review, hand off.
-Picks the execution mode (single-agent, subagents, team, workflow) itself.
+Picks the execution mode (single-agent, subagents, team, workflow) itself. Resumes from
+`docs/handoffs/latest.md` when the objective matches.
 Example: `/apologue-orchestrate fix flaky auth tests`
+
+### `/apologue-loop <objective>`
+Convert an objective into one paste-ready `/loop` command with a recommended cadence (fixed
+interval for external polling; self-paced for goal-driven iteration) plus its paired `/goal`
+condition. Does not start the loop.
+Example: `/apologue-loop keep the test suite green while I refactor auth`
+
+### `/apologue-team <design-question>`
+Agent-team design debate: one advocate per competing approach plus a skeptic; peers must
+answer each other; ends with a joint recommendation and deciding evidence. Falls back to
+sequential subagents if teams are unavailable.
+Example: `/apologue-team should sessions be stored in Redis or Postgres?`
 
 ### `/apologue-research <question>`
 Isolated read-only research in a forked context via `apologue-researcher`. Returns summary,
@@ -51,8 +64,8 @@ PR description, next steps. Never commits or pushes on its own.
 Example: `/apologue-ship`
 
 ### `/apologue-memory`
-Extract durable lessons from the session and propose concise updates to CLAUDE.md, rules, or
-skills. Asks before editing memory files.
+Extract durable lessons from the session and store them as one-fact-per-file memories in
+`docs/memory/`, or propose rule/skill updates. Asks before editing CLAUDE.md/rules/skills.
 Example: `/apologue-memory`
 
 ### `/apologue-promptpack [use-case]`
@@ -61,8 +74,21 @@ compact handoff.
 Example: `/apologue-promptpack debugging`
 
 ### `/apologue-handoff [current-task]`
-Compact handoff in the AGENTS.md format, paste-ready for `/compact` or another session.
+Compact handoff in the AGENTS.md format, written to `docs/handoffs/latest.md` and paste-ready
+for `/compact` or another session.
 Example: `/apologue-handoff prepare compact summary`
+
+## Workflows
+
+Invoked as "Run the workflow `<name>` with args …" (or via `/workflows`):
+
+- **`apologue-swarm`** — plan → parallel multi-modal sweep → completeness critic → synthesize.
+- **`apologue-deepreview`** — review dimensions → adversarial skeptic verify → confirmed
+  findings only. Args: `{"target": "diff", "maxFindings": 8}`.
+- **`apologue-panel`** — independent approaches from distinct angles → parallel judges →
+  synthesize from the winner. For wide design spaces.
+- **`fix-until-green`** — check → smallest safe fix → repeat, bounded. Args:
+  `{"checkCommand": "..."}`.
 
 ## Fable aliases
 
@@ -77,3 +103,4 @@ Example: `/apologue-handoff prepare compact summary`
 | `/fable-review` | `/apologue-review` |
 | `/fable-verify` | `/apologue-verify` |
 | `/fable-ship` | `/apologue-ship` |
+| `/fable-loop` | `/apologue-loop` |

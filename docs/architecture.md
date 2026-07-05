@@ -12,7 +12,10 @@ memory  →  rules  →  skills  →  agents  →  workflows  →  templates  �
 
 Durable, always-loaded instructions. `CLAUDE.md` stays thin and imports `AGENTS.md` (the
 cross-agent contract) and `APOLOGUE.md` (the framework spec). If an instruction is a procedure,
-it belongs in a skill, not here.
+it belongs in a skill, not here. The behavioral doctrine — how a turn runs, the communication
+contract, the delegation ladder — lives in [fable-playbook.md](fable-playbook.md) (loaded on
+demand), and durable one-fact-per-file lessons live in [../docs/memory/](memory/) indexed by
+`MEMORY.md`.
 
 ## Rule layer — `.claude/rules/`
 
@@ -33,8 +36,18 @@ context bind to these agents via `agent:` frontmatter.
 
 ## Workflow layer — `.claude/workflows/`
 
-Deterministic multi-agent scripts: `apologue-swarm.js` (plan → parallel investigate →
-synthesize) and `fix-until-green.js` (check → fix → repeat, bounded).
+Deterministic multi-agent scripts encoding the named quality patterns: `apologue-swarm.js`
+(plan → multi-modal sweep → completeness critic → synthesize), `apologue-deepreview.js`
+(review dimensions → adversarial skeptic verify → confirmed findings only),
+`apologue-panel.js` (independent approaches → parallel judges → synthesize from the winner),
+and `fix-until-green.js` (check → fix → repeat, bounded).
+
+## State layer — `docs/handoffs/`
+
+Committed persistent state that makes long `/goal` + `/loop` work survive restarts and
+`/compact`: `latest.md` (rolling handoff, written by `/apologue-handoff`, read by
+`/apologue-boot` and `/apologue-orchestrate`) and `goal.md` (active `/goal` condition). See
+[operating-model.md](operating-model.md) and `docs/handoffs/README.md`.
 
 ## Template layer — `.claude/templates/`
 

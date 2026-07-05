@@ -25,6 +25,7 @@ internal Fable prompts, system prompts, or hidden environment, and must never cl
 | `/fable-review` | `/apologue-review` |
 | `/fable-verify` | `/apologue-verify` |
 | `/fable-ship` | `/apologue-ship` |
+| `/fable-loop` | `/apologue-loop` |
 
-Aliases without an Apologue counterpart do not exist; `/apologue-memory`,
+Aliases without an Apologue counterpart do not exist; `/apologue-team`, `/apologue-memory`,
 `/apologue-promptpack`, and `/apologue-handoff` are Apologue-native and have no Fable alias.

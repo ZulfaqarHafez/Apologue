@@ -28,12 +28,20 @@ docs/commands.md
 docs/agent-contracts.md
 docs/prompt-patterns.md
 docs/fable-compatibility.md
+docs/fable-playbook.md
+docs/model-guidance.md
+docs/handoffs/README.md
+docs/memory/README.md
+docs/memory/MEMORY.md
 .claude/settings.json
 .claude/rules/orchestration.md
 .claude/rules/quality.md
 .claude/rules/security.md
 .claude/rules/token-economy.md
+.claude/rules/reporting.md
 .claude/workflows/apologue-swarm.js
+.claude/workflows/apologue-deepreview.js
+.claude/workflows/apologue-panel.js
 .claude/workflows/fix-until-green.js
 .claude/templates/task-brief.md
 .claude/templates/agent-report.md
@@ -114,19 +122,30 @@ for a in apologue-orchestrator apologue-researcher apologue-planner apologue-imp
 done
 
 # --- canonical Apologue skills ---------------------------------------------------
-for s in apologue-boot apologue-goal apologue-orchestrate apologue-research apologue-plan \
-         apologue-implement apologue-review apologue-verify apologue-ship apologue-memory \
-         apologue-promptpack apologue-handoff; do
+for s in apologue-boot apologue-goal apologue-loop apologue-orchestrate apologue-team \
+         apologue-research apologue-plan apologue-implement apologue-review apologue-verify \
+         apologue-ship apologue-memory apologue-promptpack apologue-handoff; do
   [ -f ".claude/skills/$s/SKILL.md" ] || err "missing canonical skill: .claude/skills/$s/SKILL.md"
 done
 ok "canonical apologue-* skills present"
 
 # --- Fable alias skills ----------------------------------------------------------
-for s in fable-boot fable-goal fable-orchestrate fable-research fable-plan \
+for s in fable-boot fable-goal fable-loop fable-orchestrate fable-research fable-plan \
          fable-implement fable-review fable-verify fable-ship; do
   [ -f ".claude/skills/$s/SKILL.md" ] || err "missing Fable alias skill: .claude/skills/$s/SKILL.md"
 done
 ok "fable-* alias skills present"
+
+# --- resume state directory must stay untracked ----------------------------------
+grep -q '^docs/handoffs/' .gitignore 2>/dev/null && \
+  err "docs/handoffs/ must be committed (resume state), not gitignored"
+# (handoffs are committed by design; latest.md/goal.md are created on first /apologue-handoff)
+
+# --- command tables stay honest --------------------------------------------------
+grep -q 'apologue-loop' docs/commands.md || err "docs/commands.md missing /apologue-loop"
+grep -q 'apologue-team' docs/commands.md || err "docs/commands.md missing /apologue-team"
+grep -q 'fable-loop' docs/fable-compatibility.md || err "docs/fable-compatibility.md missing /fable-loop"
+ok "command docs reference loop/team/fable-loop"
 
 # --- secret guard hook ---------------------------------------------------------
 if grep -q 'guard-secrets.sh' .claude/settings.json 2>/dev/null; then
@@ -142,7 +161,8 @@ if grep -q 'guard-secrets.sh' .claude/settings.json 2>/dev/null; then
 fi
 
 # --- workflows must export meta -----------------------------------------------
-for w in .claude/workflows/apologue-swarm.js .claude/workflows/fix-until-green.js; do
+for w in .claude/workflows/apologue-swarm.js .claude/workflows/apologue-deepreview.js \
+         .claude/workflows/apologue-panel.js .claude/workflows/fix-until-green.js; do
   if [ -f "$w" ]; then
     grep -q 'export const meta' "$w" || err "workflow missing 'export const meta': $w"
   fi

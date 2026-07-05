@@ -19,3 +19,7 @@ Requirements for the condition:
 
 Do not execute the goal. Return only the `/goal` command in a code block, plus a brief note
 (2-3 sentences) on how to adjust the stop bound or checks.
+
+Also save the condition to `docs/handoffs/goal.md` (verbatim condition + one-line objective
++ today's date) so it survives restarts and `/loop` firings can re-read it — see
+`docs/handoffs/README.md`. State that the file was written.

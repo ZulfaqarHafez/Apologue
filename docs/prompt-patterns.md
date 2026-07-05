@@ -65,10 +65,27 @@ Run the workflow apologue-swarm with args "<complex question or task>". Fan out 
 investigation angles in parallel and return one synthesized report with evidence paths.
 ```
 
+## Deep adversarial review
+
+```text
+Run the workflow apologue-deepreview with args {"target": "diff", "maxFindings": 8}.
+Review across dimensions, then have a skeptic try to refute each finding. Report only the
+findings that survive verification, ranked by severity.
+```
+
+## Judge panel (wide design space)
+
+```text
+Run the workflow apologue-panel with args "<design question>". Generate independent
+approaches from distinct angles (MVP-first, risk-first, user-first), score each with parallel
+judges, then synthesize from the winner grafting the best ideas from the runners-up.
+```
+
 ## Agent-team debate
 
 ```text
-Create an agent team of 3: one argues for approach A, one for approach B, one is a skeptic
-challenging both. They must respond to each other's strongest points. End with a joint
-recommendation, the deciding evidence, and what would change the decision.
+/apologue-team <decision with competing approaches>
 ```
+Runs one advocate per approach plus a skeptic; peers must answer each other's strongest
+points; ends with a joint recommendation, the deciding evidence, and what would flip it.
+Falls back to sequential subagents if agent teams are unavailable in your build.

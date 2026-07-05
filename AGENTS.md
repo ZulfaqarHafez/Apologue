@@ -21,7 +21,7 @@ compact evidence-rich handoffs.
 
 ## Handoff format
 
-Every handoff between agents or sessions uses exactly these fields:
+Every handoff between agents or sessions uses at least these fields:
 
 - **Objective**
 - **Constraints**
