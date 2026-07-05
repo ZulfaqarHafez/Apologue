@@ -1,0 +1,17 @@
+.env
+.env.*
+secrets/
+*.key
+*.pem
+*.p12
+*.pfx
+.DS_Store
+node_modules/
+dist/
+build/
+coverage/
+.pytest_cache/
+__pycache__/
+CLAUDE.local.md
+.claude/settings.local.json
+.claude/logs/

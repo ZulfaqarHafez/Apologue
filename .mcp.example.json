@@ -1,0 +1,35 @@
+{
+  "_note": "Apologue MCP template. Copy entries you need into .mcp.json and fill in values via environment variables. All examples are disabled and contain no active secrets.",
+  "mcpServers": {
+    "filesystem": {
+      "_note": "Example filesystem MCP server scoped to this repo. Enable by copying into .mcp.json.",
+      "disabled": true,
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "."]
+    },
+    "github": {
+      "_note": "Example GitHub MCP server. Supply the token via your shell environment; never write a real token into any file in this repo.",
+      "disabled": true,
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_PERSONAL_ACCESS_TOKEN}"
+      }
+    },
+    "playwright": {
+      "_note": "Example Playwright browser-automation MCP server for UI verification.",
+      "disabled": true,
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"]
+    },
+    "docs": {
+      "_note": "Example remote docs MCP server. Replace the URL with your documentation endpoint.",
+      "disabled": true,
+      "type": "http",
+      "url": "https://example.com/mcp"
+    }
+  }
+}

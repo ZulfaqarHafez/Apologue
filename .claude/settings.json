@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "env": {
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
+  },
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./secrets/**)",
+      "Read(./config/credentials.json)",
+      "Read(./**/*id_rsa*)",
+      "Read(./**/*private_key*)",
+      "Read(./**/*.key)",
+      "Read(./**/*.pem)",
+      "Read(./**/*.p12)",
+      "Read(./**/*.pfx)",
+      "Read(./**/*.token)",
+      "Read(./**/*token*.json)",
+      "Read(./**/*token*.txt)",
+      "Read(./**/*secret*)",
+      "Bash(cat .env*)",
+      "Bash(cat secrets/**)",
+      "Bash(grep * .env*)",
+      "Bash(sed * .env*)",
+      "Bash(awk * .env*)",
+      "Bash(head .env*)",
+      "Bash(tail .env*)",
+      "Bash(base64 .env*)",
+      "Bash(git diff --no-index *)",
+      "Bash(find * -exec *)",
+      "Bash(find * -execdir *)",
+      "Bash(find * -delete*)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "Bash(rm *)",
+      "Bash(rm -rf *)",
+      "Bash(curl *)",
+      "Bash(wget *)",
+      "Bash(npm publish *)",
+      "Bash(pnpm publish *)",
+      "Bash(yarn publish *)"
+    ],
+    "allow": [
+      "Bash(git status *)",
+      "Bash(git diff)",
+      "Bash(git diff --stat)",
+      "Bash(git diff --cached)",
+      "Bash(git log *)",
+      "Bash(find . -maxdepth *)",
+      "Bash(ls *)",
+      "Bash(test *)",
+      "Bash(chmod +x .claude/scripts/validate.sh)",
+      "Bash(chmod +x .claude/scripts/guard-secrets.sh)",
+      "Bash(bash .claude/scripts/validate.sh)",
+      "Bash(python3 -m json.tool .claude/settings.json)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/scripts/guard-secrets.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
